@@ -22,7 +22,9 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> $GITHUB_PATH
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses
